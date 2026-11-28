@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Literacy for Lawyers</title>
+<meta name="description" content="Online course page and syllabus for AI Literacy for Lawyers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090d;
+    --bg-grid: rgba(120, 220, 255, 0.045);
+    --surface: #0d1118;
+    --surface-2: #121823;
+    --line: #1e2633;
+    --line-strong: #2b3646;
+    --text: #e6ebf2;
+    --muted: #8a96a8;
+    --accent: #5ee6ff;
+    --accent-2: #a98bff;
+    --accent-soft: rgba(94, 230, 255, 0.1);
+    --glow: 0 0 0 1px rgba(94, 230, 255, 0.35), 0 0 24px rgba(94, 230, 255, 0.12);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f5f7fa;
+      --bg-grid: rgba(20, 60, 110, 0.05);
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --line: #dde3eb;
+      --line-strong: #c5cfdc;
+      --text: #0e1420;
+      --muted: #5a6678;
+      --accent: #0077a8;
+      --accent-2: #5b3fd1;
+      --accent-soft: rgba(0, 119, 168, 0.08);
+      --glow: 0 0 0 1px rgba(0, 119, 168, 0.35), 0 0 18px rgba(0, 119, 168, 0.1);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f7fa;
+    --bg-grid: rgba(20, 60, 110, 0.05);
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --line: #dde3eb;
+    --line-strong: #c5cfdc;
+    --text: #0e1420;
+    --muted: #5a6678;
+    --accent: #0077a8;
+    --accent-2: #5b3fd1;
+    --accent-soft: rgba(0, 119, 168, 0.08);
+    --glow: 0 0 0 1px rgba(0, 119, 168, 0.35), 0 0 18px rgba(0, 119, 168, 0.1);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; word-break: break-word; }
+  a:hover { text-decoration-thickness: 2px; }
+  .sc { font-variant: small-caps; letter-spacing: 0.02em; }
+  .mono { font-family: var(--mono); }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+  /* Header */
+  header.hero {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kicker::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  h1 {
+    font-size: clamp(36px, 7vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 18px 0 18px;
+    font-weight: 600;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede { color: var(--muted); max-width: 640px; margin: 0; font-size: 18px; }
+  .meta-strip {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 28px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .chip b { color: var(--text); font-weight: 500; }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar .wrap {
+    display: flex; align-items: center; gap: 8px;
+    padding-top: 10px; padding-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toolbar .wrap::-webkit-scrollbar { display: none; }
+  .toolbar nav { display: flex; gap: 4px; flex: 1; }
+  .toolbar nav a, .btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+  }
+  .toolbar nav a:hover, .btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .btn { border-color: var(--line-strong); color: var(--text); }
+  .btn:focus-visible, .toolbar nav a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  main { padding: 40px 0 96px; }
+
+  /* Sections */
+  details.section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    transition: border-color .2s, box-shadow .2s;
+    scroll-margin-top: 70px;
+  }
+  details.section[open] { border-color: var(--line-strong); }
+  details.section:hover { border-color: var(--line-strong); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 14px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .idx {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 3px 7px;
+  }
+  .stitle { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .stitle small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+  .toggle {
+    width: 28px; height: 28px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .toggle::before, .toggle::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 10px; height: 1.5px; background: var(--text);
+    transform: translate(-50%, -50%);
+  }
+  .toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: opacity .2s; }
+  details[open] > summary .toggle { transform: rotate(180deg); border-color: var(--accent); box-shadow: var(--glow); }
+  details[open] > summary .toggle::after { opacity: 0; }
+
+  .body { padding: 4px 22px 26px; border-top: 1px dashed var(--line); }
+  .body > :first-child { margin-top: 20px; }
+  .body p { margin: 0 0 14px; }
+  h3 {
+    font-size: 15px;
+    font-family: var(--mono);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  h4 { font-size: 18px; margin: 26px 0 8px; font-weight: 600; }
+  h4 .weight {
+    font-family: var(--mono); font-size: 12px; font-weight: 400;
+    color: var(--accent); border: 1px solid var(--line-strong);
+    padding: 2px 7px; border-radius: 999px; margin-left: 8px; vertical-align: 2px;
+  }
+  ul { padding-left: 20px; margin: 0 0 14px; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--accent); }
+  .note { color: var(--muted); font-size: 15px; }
+
+  /* Key-value grid */
+  .kv { display: grid; grid-template-columns: 180px 1fr; border-top: 1px solid var(--line); }
+  .kv > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .kv .k {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted); padding-top: 15px;
+  }
+
+  /* Dimension cards */
+  .dims { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+  .dim {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    background: var(--surface-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .dim::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+  }
+  .dim .name { font-weight: 600; font-size: 18px; }
+  .dim .where { font-family: var(--mono); font-size: 12px; color: var(--accent); margin: 2px 0 10px; }
+  .dim p { margin: 0; color: var(--text); font-size: 15.5px; }
+  .dim .q { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+
+  /* Tables */
+  .table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .table th {
+    text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+    padding: 10px 12px; border-bottom: 1px solid var(--line-strong);
+  }
+  .table td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table td:first-child { font-weight: 600; }
+  .table .w { font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+
+  /* Schedule */
+  .module-band {
+    margin: 28px 0 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    font-weight: 600;
+  }
+  .module-band .tag {
+    display: block; font-family: var(--mono); font-size: 11px; font-weight: 400;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .week {
+    display: grid;
+    grid-template-columns: 120px 1.25fr 1.25fr 1fr;
+    gap: 18px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .week.head {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--muted); padding: 8px 4px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .week .wk { font-weight: 600; }
+  .week .wk span { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+  .week .lbl { display: none; }
+  .week ul { margin: 0; padding-left: 16px; }
+  .week li { margin-bottom: 6px; }
+  .week.break { color: var(--muted); }
+  .due-live {
+    display: inline-block; font-family: var(--mono); font-size: 11px;
+    color: var(--bg); background: var(--accent); padding: 1px 6px; border-radius: 4px;
+    margin-right: 4px; letter-spacing: .08em;
+  }
+  .dash { color: var(--muted); }
+
+  /* Readings */
+  .cite { margin-bottom: 14px; }
+  .cite a { font-family: var(--mono); font-size: 13px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    header.hero { padding: 48px 0 28px; }
+    summary { padding: 16px; gap: 12px; }
+    .body { padding: 4px 16px 20px; }
+    .stitle { font-size: 18px; }
+    .kv { grid-template-columns: 1fr; }
+    .kv .k { padding: 12px 0 0; border-bottom: none !important; }
+    .kv .v { padding-top: 2px; }
+    .dims { grid-template-columns: 1fr; }
+    .table thead { display: none; }
+    .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+    .table tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .table td { border: none; padding: 4px 0; }
+    .week, .week.head { grid-template-columns: 1fr; gap: 8px; }
+    .week.head { display: none; }
+    .week .lbl {
+      display: block; font-family: var(--mono); font-size: 10.5px;
+      text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 2px;
+    }
+  }
+  @media print {
+    .toolbar { display: none; }
+    details.section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Online Course · Syllabus</div>
+    <h1>AI Literacy<br><span class="grad">for Lawyers</span></h1>
+    <p class="lede">Experiment with the AI tools of legal practice, argue the ethics they raise, and build an evidence-based position on how you will use AI in your own career.</p>
+    <div class="meta-strip">
+      <span class="chip">Instructor <b>Erin Webreck</b></span>
+      <span class="chip">Mode <b>Online · Asynchronous</b></span>
+      <span class="chip">Live <b>Tue 1/19 · Tue 4/13</b></span>
+      <span class="chip">Site <b>Canvas</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#info">Info</a>
+      <a href="#description">Description</a>
+      <a href="#framework">Framework</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#materials">Materials</a>
+      <a href="#ai-policy">AI Policy</a>
+      <a href="#grading">Grading</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#readings">Readings</a>
+    </nav>
+    <button class="btn" id="toggleAll" type="button">Expand all</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- 01 Course Information -->
+    <details class="section" id="info" open>
+      <summary>
+        <span class="idx">01</span>
+        <span class="stitle">Course Information<small>Logistics, contact, live sessions</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <div class="kv">
+          <div class="k">Course</div><div class="v">AI Literacy for Lawyers</div>
+          <div class="k">Term</div><div class="v">TBD</div>
+          <div class="k">Delivery Mode</div><div class="v">Online, primarily asynchronous, with two required live sessions on Zoom</div>
+          <div class="k">Course Site</div><div class="v">Canvas. All materials, submissions, discussions, and feedback live here.</div>
+          <div class="k">Weekly Rhythm</div><div class="v">Each weekly module opens Monday at 8:00 AM ET. Work is due Sunday at 11:59 PM ET unless otherwise noted.</div>
+          <div class="k">Live Sessions</div><div class="v">Two required sessions on Zoom, 2:00–3:15 PM ET: Tue 1/19 (orientation) and Tue 4/13 (simulation).</div>
+          <div class="k">Instructor</div><div class="v">Erin Webreck</div>
+          <div class="k">Email</div><div class="v"><a href="mailto:webreck@ucf.edu">webreck@ucf.edu</a> (or Canvas Inbox)</div>
+          <div class="k">Office Hours</div><div class="v">TBD on Zoom, or by appointment</div>
+          <div class="k">Prerequisite</div><div class="v">First-year legal research and writing (JD students); open to LL.M./MSL students by permission</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 02 Course Description -->
+    <details class="section" id="description">
+      <summary>
+        <span class="idx">02</span>
+        <span class="stitle">Course Description<small>What this course is and how it works</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>AI Literacy for Lawyers explores the intersection of artificial intelligence and legal practice. We will experiment with tools you are likely to encounter in your future practice: legal-specific platforms such as Westlaw CoCounsel and Lexis Protégé, emerging platforms such as Harvey and Legora, and general-purpose tools such as ChatGPT, Claude, and Gemini. We will read and argue about the ethical and professional responsibility questions these tools raise, practice evaluating tools you have never seen before, and end the semester by writing and defending an evidence-based position on how you intend to use AI in your own future practice.</p>
+        <p>The course treats working with AI as a form of literacy: a way of reading and writing that lawyers must learn and keep learning. Rather than reducing AI literacy to one skill, such as prompting, citation-checking, or ethics compliance, we will examine every use of an AI tool as a single event with four interlocking dimensions drawn from the work of literacy scholar Stephen Kucer. The semester is organized around those dimensions.</p>
+        <p>The course is also multimodal by design. AI tools now take in and produce far more than typed text: they read scanned documents and photographs and generate images and video. Lawyers, likewise, work across modes: briefs and contracts, client calls, depositions, slide decks, and courtroom exhibits. Therefore, you will learn from text, video, audio, and hands-on demonstrations. Because formal writing remains the medium in which lawyers are ultimately held accountable for their work, most of your course grade will be based on writing assignments, though the practice simulation and online discussion posts also count toward your grade.</p>
+      </div>
+    </details>
+
+    <!-- 03 Framework -->
+    <details class="section" id="framework">
+      <summary>
+        <span class="idx">03</span>
+        <span class="stitle">Course Framework<small>Four Dimensions of AI Literacy</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>Kucer argues that every real-world act of reading or writing involves four dimensions at once, and that each one positions the reader or writer in a different role. Competent practice requires drawing on all four together. We will adapt his model to the lawyer working with AI:</p>
+        <div class="dims">
+          <div class="dim">
+            <div class="name">Linguistic</div>
+            <div class="where">Module 1 · Weeks 2–3</div>
+            <div class="q">Guiding question for lawyers</div>
+            <p>How does an AI tool turn language (typed, scanned, spoken, or image) into output, and how does the language I give it (register, legal genre, citation form) shape what comes back?</p>
+          </div>
+          <div class="dim">
+            <div class="name">Cognitive</div>
+            <div class="where">Module 2 · Weeks 4–6</div>
+            <div class="q">Guiding question for lawyers</div>
+            <p>How do I construct, test, and verify meaning from AI output before I rely on it or sign my name to it?</p>
+          </div>
+          <div class="dim">
+            <div class="name">Sociocultural</div>
+            <div class="where">Module 3 · Weeks 7–10</div>
+            <div class="q">Guiding question for lawyers</div>
+            <p>Whose norms govern this use, whose knowledge and labor are the tool built on, whose interests does it serve, and who bears the cost when it fails?</p>
+          </div>
+          <div class="dim">
+            <div class="name">Developmental</div>
+            <div class="where">Module 4 · Weeks 11–13</div>
+            <div class="q">Guiding question for lawyers</div>
+            <p>How will I form and test hypotheses about tools that do not yet exist and keep building competence across a career?</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 04 Learning Outcomes -->
+    <details class="section" id="outcomes">
+      <summary>
+        <span class="idx">04</span>
+        <span class="stitle">Learning Outcomes<small>What you will be able to do</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>By the end of this course, you will be able to:</p>
+        <ul>
+          <li><em>Linguistic:</em> Explain, in accessible terms, how AI models generate text and process images and scanned documents, what differentiates legal-specific AI tools from general-purpose tools, and how the language of an input (register, genre, and citation conventions) shapes a tool's output.</li>
+          <li><em>Cognitive:</em> Use AI tools on real legal tasks while actively monitoring comprehension, verifying output against primary sources, and recognizing hallucination, automation bias, and cognitive offloading in your own work.</li>
+          <li><em>Sociocultural:</em> Analyze AI use within the legal profession's norms (including Model Rules 1.1, 1.6, 5.1, and 5.3 and ABA Formal Opinion 512) and critique AI tools for encoded bias, hidden labor, and effects on access to justice, weighing these risks against potential benefits.</li>
+          <li><em>Developmental:</em> Design and apply a hypothesis-driven method for investigating and evaluating unfamiliar AI tools, including tools that do not yet exist.</li>
+          <li><em>Integration:</em> Analyze a single legal AI task across all four dimensions at once, and create a Professional AI Position Statement, defended in writing against likely objections, explaining how you will investigate, evaluate, and use AI tools in your future practice.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 05 Materials -->
+    <details class="section" id="materials">
+      <summary>
+        <span class="idx">05</span>
+        <span class="stitle">Required Materials &amp; Technology<small>Books, accounts, platforms</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <h3>Readings</h3>
+        <ul>
+          <li><span class="sc">Stephen B. Kucer, Dimensions of Literacy: A Conceptual Base for Teaching Reading and Writing in School Settings</span> (2d ed. 2005).</li>
+          <li><span class="sc">Ethan Mollick, Co-Intelligence: Living and Working with AI</span> (2024).</li>
+          <li><span class="sc">Safiya Umoja Noble, Algorithms of Oppression: How Search Engines Reinforce Racism</span> (2018).</li>
+          <li><span class="sc">Virginia Eubanks, Automating Inequality: How High-Tech Tools Profile, Police, and Punish the Poor</span> (2018).</li>
+          <li><span class="sc">Your Computer Is on Fire</span> (Thomas S. Mullaney et al. eds., 2021).</li>
+          <li>Supplemental articles, cases, rules, ethics opinions, and reports listed, with links, under <a href="#readings" data-open="readings">Supplemental Readings</a> below.</li>
+          <li>Additional texts may be assigned in response to new developments in legal technology.</li>
+        </ul>
+        <h3>Technology</h3>
+        <ul>
+          <li>An active account with at least one public GenAI tool (ChatGPT, Claude, Gemini, or Microsoft Copilot).</li>
+          <li>Lexis and Westlaw accounts.</li>
+          <li>Access to Harvey, Legora, or another non-legacy legal tech platform.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 06 AI Use Policy -->
+    <details class="section" id="ai-policy">
+      <summary>
+        <span class="idx">06</span>
+        <span class="stitle">AI Use Policy<small>Ground rules for experimentation</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>Approach this course with a spirit of experimentation, but remain mindful of the following ground rules to keep that experimentation fair and safe for everyone:</p>
+        <ul>
+          <li>Explore freely while you work, but check anything AI touched against a primary source before submitting.</li>
+          <li>Never feed a tool real client information, externship or workplace facts, or your own private information unless you know what it does with that data. Hypotheticals and public documents are always fair game, though, so default to using these for the exercises in this course. The same rule applies to every mode: a photo of a document, a voice memo, or a screen recording can carry confidential information just as easily as typed text.</li>
+          <li>Do not record, upload, or run another person's voice or image through an AI tool without that person's consent.</li>
+          <li>A tool's confident answer might be someone else's sentence in a new outfit. If it sounds even remotely like it's echoing a source, track that source down and cite it, just as you would with any other research.</li>
+          <li>Use whatever tools help you think and write. AI-based reading or writing support, including as part of a documented accommodation, is unequivocally encouraged in this class. If a required tool ever gets in your way, reach out to me or your school's disability services office and together we'll find something that works better for you.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 07 Assignments & Grading -->
+    <details class="section" id="grading">
+      <summary>
+        <span class="idx">07</span>
+        <span class="stitle">Assignments &amp; Grading<small>Five components · writing-centered</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <h3>Written submissions</h3>
+        <p>All written work is submitted through Canvas as a discussion post, a text entry, or an uploaded document (.docx or .pdf), and it should quote the prompts you used and the relevant portions of tool output. Writing produced with dictation or other assistive technology is welcome, consistent with the AI Use Policy.</p>
+
+        <table class="table">
+          <thead><tr><th>Component</th><th>Weight</th><th>Due date and format</th></tr></thead>
+          <tbody>
+            <tr><td>AI Literacy Story &amp; Beliefs Profile</td><td class="w">5%</td><td>Story and Profile due Sun 1/24; Profile retaken in Week 12. Written essay submitted through Canvas; Profile completed as a Canvas survey.</td></tr>
+            <tr><td>Practice-Area Literacy Event Inventory</td><td class="w">5%</td><td>Due Sun 2/21. Annotated written table.</td></tr>
+            <tr><td>Reflection Posts (3)</td><td class="w">20%<br><span class="note">(one-third each)</span></td><td>Due Sun 2/7, 3/7, 3/28. Written discussion posts on Canvas.</td></tr>
+            <tr><td>Practice Simulation: AI Tool Adoption Committee</td><td class="w">10%</td><td>Role memo due Sun 4/11; simulation Tue 4/13. Written role memo posted to Canvas; live simulation on Zoom.</td></tr>
+            <tr><td>Professional AI Position Statement</td><td class="w">60%</td><td>Final due Thu 4/29; bring an ungraded draft outline to your conference. Written statement with written defense submitted through Canvas.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>AI Literacy Story &amp; Beliefs Profile <span class="weight">5%</span></h4>
+        <p>Kucer anchors his book in a "literacy story": a true account of his own struggle to learn new word-processing software from a printed reference guide, and of the colleague who talked him through it until he could work independently. Using Kucer's story as a model, you will compose your own. Describe a time you learned to use an unfamiliar technology for a purpose that mattered to you (it need not involve AI or be law-related). Include what you already knew going in, where the documentation or interface stopped making sense, who or what helped, and how your questions changed as you improved. Submit it as an essay of 300–400 words. In each Reflection Post, you will add a one-paragraph annotation reading your story through that post's dimension, and in your Professional AI Position Statement you will look back at the annotated story as a whole and use it as evidence.</p>
+        <p>By Sunday, January 24, you will also complete an AI Literacy Beliefs Profile as a Canvas survey. It is a Likert-scale questionnaire adapted from Kucer's Literacy Beliefs Profile, with statements such as "AI output means what it says," "Lawyers who use AI well make fewer revisions," and "What counts as competent AI use varies from one practice setting to another." You will retake it in Week 12, and Canvas will show your two sets of answers side by side so you can compare them in your Professional AI Position Statement, explaining which beliefs changed and why. The profile is graded for completion only; there are no right answers.</p>
+
+        <h4>Practice-Area Literacy Event Inventory <span class="weight">5%</span></h4>
+        <p>Kucer treats a "literacy event" as any activity in which reading or writing plays a part. Name a tentative area of future practice and inventory five to eight literacy events central to it, such as drafting a demand letter, reviewing a commercial lease, or taking a deposition. Include at least one event that is not primarily written: an oral, audio, or visual event. For each, note who reads, writes, or speaks; for what purpose; in what mode; and where an AI tool might plausibly enter. Submit it as an annotated written table. This inventory supplies the tasks you will reflect on in your Reflection Posts and analyze in your Professional AI Position Statement.</p>
+
+        <h4>Reflection Posts (3) <span class="weight">20%</span></h4>
+        <p>Three times during the semester, you will post a written reflection of 300–400 words on the Canvas discussion board about your recent hands-on work with AI tools. Each post explains what you tried, what happened, and what it shows, viewed through that post's dimension. You must quote the relevant prompts and tool output from your experimentation. Close each post with your one-paragraph literacy story annotation. Together, the three posts supply the linguistic, cognitive, and sociocultural evidence for your Professional AI Position Statement.</p>
+        <ul>
+          <li><em>Reflection Post #1 (Linguistic), due Sun 2/7:</em> After working with Westlaw CoCounsel and a general-purpose tool, reflect on how the wording, register, and mode of your input (typed or scanned) changed the answers you received from each tool.</li>
+          <li><em>Reflection Post #2 (Cognitive), due Sun 3/7:</em> Use Lexis Protégé and a general-purpose tool on a research question from your Literacy Event Inventory. Reflect on what you found when you checked each tool's authorities against primary sources, and describe the verification habits you intend to adopt.</li>
+          <li><em>Reflection Post #3 (Sociocultural), due Sun 3/28:</em> Drawing on your own experiments with AI tools, reflect on whose norms and interests shaped the tools you used and who would bear the cost if they failed.</li>
+        </ul>
+
+        <h4>Practice Simulation: AI Tool Adoption Committee <span class="weight">10%</span></h4>
+        <p>This assignment is a live simulation, held on Zoom during the developmental module, in which the class acts as a law firm's AI tool adoption committee deciding whether and how the firm should adopt a specific AI tool. It asks you to apply all four dimensions to a single practical decision: how the tool handles the language it is given, how its output would be verified, whose norms and interests it serves, and how the firm's lawyers would learn to use it well. Each student is assigned a role, such as managing partner, practice-group leader, ethics or risk counsel, technology and security lead, junior associate, or client representative. The scenario and role briefs will be posted Sunday, March 28, two weeks before role memos are due, and each role group gets a private Canvas group space for preparation. Each student will submit a one-page written role memo by Sunday, April 11, two days before the simulation, stating the position their role will take and the reasons for it. During the session, the committee must reach a recommendation.</p>
+
+        <h4>Professional AI Position Statement <span class="weight">60%</span></h4>
+        <p>The Professional AI Position Statement is the course's capstone project, due Thursday, April 29. It is organized around the four dimensions: how you will read and write the language of AI tools (linguistic); how you will construct and verify meaning before relying on output (cognitive); how you will meet your profession's norms and account for bias, hidden labor, and access to justice in your practice area (sociocultural); and how you will keep learning tools that do not yet exist (developmental). For the developmental section, test an unfamiliar tool (Harvey, Legora, or another platform): before trying it, write down your hypotheses about what it will do well and badly and why, then explain which held up and how your mental model of the tool changed. The statement should also integrate the four dimensions, drawing on the AI Tool Adoption Committee simulation to show how they interacted in a single decision. In addition, situate your position in relation to the competing accounts of AI offered by Licklider and by Hicks et al.: a partner in human thinking, or a system indifferent to the truth of its output. As evidence, it should draw on your three Reflection Posts, your Beliefs Profile comparison, and your annotated literacy story, read as a whole. It closes with a written defense: a section, addressed to an imagined firm AI committee or supervising partner, that anticipates the strongest objections to your position and answers them. Full assignment details, grading criteria, and instructor exemplars will be provided on a separate assignment sheet.</p>
+      </div>
+    </details>
+
+    <!-- 08 Schedule -->
+    <details class="section" id="schedule">
+      <summary>
+        <span class="idx">08</span>
+        <span class="stitle">Course Schedule<small>13 weeks · 4 modules · 2 live sessions</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>Modules open Monday at 8:00 AM ET; items in the right column are due Sunday at 11:59 PM ET unless another day is listed. Given how quickly this field moves, expect some readings to be modified close to the relevant module. Citations follow the law review typeface conventions of <em>The Bluebook</em>; short forms refer to the full citations under Required Materials &amp; Technology and Supplemental Readings, where web materials are linked. Chapter 1 of Kucer is posted on Canvas. Lecture videos are instructor-produced and captioned, with transcripts.</p>
+
+        <div class="week head"><div>Week</div><div>Topic</div><div>Read/Watch</div><div>Due</div></div>
+
+        <div class="module-band"><span class="tag">Introduction</span>AI Literacy as a Multidimensional Act</div>
+        <div class="week">
+          <div class="wk">Week 1<span>1/19–1/24</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Course orientation and introductions</li><li>What does it mean to be "literate" with AI? Kucer's four dimensions and the literacy story</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Syllabus and Start Here module</li><li><span class="sc">Kucer</span>, <em>supra</em>, ch. 1.</li><li><span class="sc">Mollick</span>, <em>supra</em>, intro., ch. 1.</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li><span class="due-live">LIVE</span>Orientation and Introductions, Tue 1/19, 2:00 PM</li><li>AI Literacy Beliefs Profile due Sun 1/24</li><li>AI Literacy Story due Sun 1/24</li></ul></div>
+        </div>
+
+        <div class="module-band"><span class="tag">Module 1 · Linguistic Dimension</span>The Lawyer as Code Breaker</div>
+        <div class="week">
+          <div class="wk">Week 2<span>1/25–1/31</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Foundational AI vocabulary and mechanics: how models turn text and images into tokens and predictions</li><li>Legal text as a language system: register, genre, and citation as code</li><li>Legal-specific vs. general-purpose AI tools</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Thomas S. Mullaney, <em>Your Computer Is on Fire</em>, <em>in</em> <span class="sc">Your Computer Is on Fire</span>, <em>supra</em>, at 3; Mar Hicks, <em>When Did the Fire Start?</em>, <em>in id.</em> at 11.</li><li><span class="sc">Mollick</span>, <em>supra</em>, chs. 2–3.</li><li><span class="sc">Model Rules of Pro. Conduct</span> r. 1.1 cmt. 8.</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 3<span>2/1–2/7</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Tool Demo I: Westlaw CoCounsel and hands-on prompt comparison</li><li>Language variation: dialect, accent, and whose English AI tools treat as standard</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Hofmann et al., <em>supra</em>.</li><li>Koenecke et al., <em>supra</em>.</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li>Reflection Post #1 due Sun 2/7</li></ul></div>
+        </div>
+
+        <div class="module-band"><span class="tag">Module 2 · Cognitive Dimension</span>The Lawyer as Meaning Maker</div>
+        <div class="week">
+          <div class="wk">Week 4<span>2/8–2/14</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Tool Demo II: Lexis Protégé</li><li>Comprehension as construction: background knowledge, prediction, and self-monitoring when reading AI output</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li><span class="sc">Mollick</span>, <em>supra</em>, ch. 4.</li><li>Magesh et al., <em>supra</em>.</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 5<span>2/15–2/21</span></div>
+          <div><span class="lbl">Topic</span><ul><li>When meaning making fails: hallucination, fabricated citations, and sanctions</li><li>"Output discernment" as a lawyering skill: self-monitoring and verification</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Choi et al., <em>supra</em>.</li><li>TBD sanctions readings</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li>Practice-Area Literacy Event Inventory due Sun 2/21</li></ul></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 6<span>2/22–2/28</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Writing with AI: composing, revising, and cognitive offloading</li><li>Automation bias and the "jagged frontier"</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Dell'Acqua et al., <em>supra</em>.</li><li><span class="sc">Mollick</span>, <em>supra</em>, ch. 6.</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+
+        <div class="module-band"><span class="tag">Module 3 · Sociocultural Dimension</span>The Lawyer as Text User and Critic</div>
+        <div class="week">
+          <div class="wk">Week 7<span>3/1–3/7</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Literacy as professional practice: competence, confidentiality, and supervision (Model Rules 1.1, 1.6, 5.1, 5.3)</li><li>Comparing jurisdictional guidance: ABA Formal Op. 512 vs. state bar guidance</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li><span class="sc">Model Rules of Pro. Conduct</span> rr. 1.1, 1.6, 5.1, 5.3.</li><li>ABA Formal Op. 512, <em>supra</em>.</li><li><span class="sc">State Bar of Cal. Standing Comm. on Pro. Resp. &amp; Conduct</span>, <em>supra</em>.</li><li>Locate and skim two published law firm AI usage policies</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li>Reflection Post #2 due Sun 3/7</li></ul></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 8<span>3/8–3/14</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Whose authority? Who writes the texts that train and govern AI, and whose labor is hidden?</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Nathan Ensmenger, <em>The Cloud Is a Factory</em>, <em>in</em> <span class="sc">Your Computer Is on Fire</span>, <em>supra</em>, at 29.</li><li>Sarah T. Roberts, <em>Your AI Is a Human</em>, <em>in</em> <span class="sc">Your Computer Is on Fire</span>, <em>supra</em>, at 51.</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+        <div class="week break">
+          <div class="wk">Spring Break<span>3/15–3/21</span></div>
+          <div><span class="lbl">Topic</span>No module</div>
+          <div><span class="lbl">Read/Watch</span><span class="dash">—</span></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 9<span>3/22–3/28</span></div>
+          <div><span class="lbl">Topic</span><ul><li>AI, bias, and discrimination in legal and workplace contexts</li><li>Algorithmic hiring tools as a liability question</li><li>Simulation scenario and role briefs posted Sun 3/28</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li><em>Mobley</em>, 740 F. Supp. 3d at 796.</li><li><em>iTutorGroup</em>, 2023 WL 6261089, at *1.</li><li><span class="sc">Noble</span>, <em>supra</em>, intro., ch. 2.</li><li><span class="sc">Eubanks</span>, <em>supra</em>, ch. 1.</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li>Reflection Post #3 due Sun 3/28</li></ul></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 10<span>3/29–4/4</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Access-to-justice applications of legal AI</li><li>Equity and oversight: two-tiered legal services, automated decision-making in public systems, and current regulatory responses</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li><span class="sc">N.Y. State Bar Ass'n</span>, <em>supra</em>.</li><li>Simshaw, <em>supra</em>.</li><li><span class="sc">Noble</span>, <em>supra</em>, ch. 4.</li><li><span class="sc">Eubanks</span>, <em>supra</em>, ch. 4.</li><li>One current-semester regulatory update</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+
+        <div class="module-band"><span class="tag">Module 4 · Developmental Dimension</span>The Lawyer as Scientist and Construction Worker</div>
+        <div class="week">
+          <div class="wk">Week 11<span>4/5–4/11</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Becoming, not being, AI-literate: learning tools that do not exist yet</li><li>Tool Demo III: Harvey/Legora/Other</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Leu et al., <em>supra</em>.</li><li>Two vendor comparison articles</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li>Simulation role memo due Sun 4/11</li></ul></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 12<span>4/12–4/18</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Practice simulation: AI Tool Adoption Committee, applying all four dimensions to one firm decision</li><li>Scaffolding others' learning: supervision and training as developmental work (Model Rules 5.1, 5.3 revisited)</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Simulation prep packet and role briefs</li><li><span class="sc">Eubanks</span>, <em>supra</em>, ch. 5.</li><li><span class="sc">Mollick</span>, <em>supra</em>, chs. 7–8.</li></ul></div>
+          <div><span class="lbl">Due</span><ul><li><span class="due-live">LIVE</span>Simulation, Tue 4/13, 2:00 PM</li><li>AI Literacy Beliefs Profile retake due Sun 4/18</li></ul></div>
+        </div>
+        <div class="week">
+          <div class="wk">Week 13<span>4/19–4/25</span></div>
+          <div><span class="lbl">Topic</span><ul><li>Synthesis: putting the four dimensions back together; revisiting our literacy stories</li><li>One-on-one Zoom conferences (sign up in Canvas); bring a draft outline of your Position Statement</li></ul></div>
+          <div><span class="lbl">Read/Watch</span><ul><li>Instructor exemplars (environmental law; labor &amp; employment law)</li><li>Licklider, <em>supra</em>.</li><li>Michael Townsen Hicks et al., <em>ChatGPT Is Bullshit</em>, <em>supra</em>.</li><li>Watch: Lecture Video</li></ul></div>
+          <div><span class="lbl">Due</span><span class="dash">—</span></div>
+        </div>
+        <div class="week break">
+          <div class="wk">Reading Period<span>4/26–4/29</span></div>
+          <div><span class="lbl">Topic</span>No module; finish your Position Statement</div>
+          <div><span class="lbl">Read/Watch</span><span class="dash">—</span></div>
+          <div><span class="lbl">Due</span><ul><li>Position Statement (with written defense) due Thu 4/29</li></ul></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 09 Supplemental Readings -->
+    <details class="section" id="readings">
+      <summary>
+        <span class="idx">09</span>
+        <span class="stitle">Supplemental Readings<small>Posted on Canvas · linked sources</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <h3>Module 1: Linguistic Dimension — The Lawyer as Code Breaker</h3>
+        <div class="cite">Valentin Hofmann et al., <em>AI Generates Covertly Racist Decisions About People Based on Their Dialect</em>, 633 <span class="sc">Nature</span> 147 (2024), <a href="https://doi.org/10.1038/s41586-024-07856-5" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-024-07856-5</a>.</div>
+        <div class="cite">Allison Koenecke et al., <em>Racial Disparities in Automated Speech Recognition</em>, 117 <span class="sc">Proc. Nat'l Acad. Sci.</span> 7684 (2020), <a href="https://doi.org/10.1073/pnas.1915768117" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.1915768117</a>.</div>
+        <div class="cite"><span class="sc">Model Rules of Pro. Conduct</span> (<span class="sc">Am. Bar Ass'n</span> 2024), <a href="https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/model_rules_of_professional_conduct_table_of_contents/" target="_blank" rel="noopener">https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/model_rules_of_professional_conduct_table_of_contents/</a>; <em>see id.</em> r. 1.1 cmt. 8, <a href="https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_1_competence/comment_on_rule_1_1/" target="_blank" rel="noopener">https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_1_competence/comment_on_rule_1_1/</a>.</div>
+
+        <h3>Module 2: Cognitive Dimension — The Lawyer as Meaning Maker</h3>
+        <div class="cite">Varun Magesh et al., <em>Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools</em>, 22 <span class="sc">J. Empirical Legal Stud.</span> 216 (2025), <a href="https://doi.org/10.1111/jels.12413" target="_blank" rel="noopener">https://doi.org/10.1111/jels.12413</a>.</div>
+        <div class="cite">Jonathan H. Choi et al., <em>Lawyering in the Age of Artificial Intelligence</em>, 109 <span class="sc">Minn. L. Rev.</span> 147 (2024), <a href="https://minnesotalawreview.org/wp-content/uploads/2024/11/3-ChoiMonahanSchwarcz.pdf" target="_blank" rel="noopener">https://minnesotalawreview.org/wp-content/uploads/2024/11/3-ChoiMonahanSchwarcz.pdf</a>.</div>
+        <div class="cite">Fabrizio Dell'Acqua et al., <em>Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality</em>, 37 <span class="sc">Org. Sci.</span> 403 (2026), <a href="https://doi.org/10.1287/orsc.2025.21838" target="_blank" rel="noopener">https://doi.org/10.1287/orsc.2025.21838</a>.</div>
+
+        <h3>Module 3: Sociocultural Dimension — The Lawyer as Text User and Critic</h3>
+        <div class="cite">ABA Comm. on Ethics &amp; Pro. Resp., Formal Op. 512 (2024), <a href="https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf" target="_blank" rel="noopener">https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf</a>.</div>
+        <div class="cite"><span class="sc">State Bar of Cal. Standing Comm. on Pro. Resp. &amp; Conduct, Practical Guidance for the Use of Generative Artificial Intelligence in the Practice of Law</span> (2026), <a href="https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf" target="_blank" rel="noopener">https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf</a>.</div>
+        <div class="cite"><em>Mobley v. Workday, Inc.</em>, 740 F. Supp. 3d 796 (N.D. Cal. 2024), <a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.408645/gov.uscourts.cand.408645.80.0.pdf" target="_blank" rel="noopener">https://storage.courtlistener.com/recap/gov.uscourts.cand.408645/gov.uscourts.cand.408645.80.0.pdf</a>.</div>
+        <div class="cite"><em>EEOC v. iTutorGroup, Inc.</em>, No. 1:22-cv-02565, 2023 WL 6261089 (E.D.N.Y. Sept. 8, 2023) (consent decree), <a href="https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160671.pdf" target="_blank" rel="noopener">https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160671.pdf</a>.</div>
+        <div class="cite"><span class="sc">N.Y. State Bar Ass'n, President's Comm. on Access to Just., Report and Recommendations on Artificial Intelligence and Access to Justice in 2025</span> (2026), <a href="https://nysba.org/wp-content/uploads/2023/02/Approved-Report-and-Recommendations-on-AI-and-Access-to-Justice-in-2025.pdf" target="_blank" rel="noopener">https://nysba.org/wp-content/uploads/2023/02/Approved-Report-and-Recommendations-on-AI-and-Access-to-Justice-in-2025.pdf</a>.</div>
+        <div class="cite">Drew Simshaw, <em>Access to A.I. Justice: Avoiding an Inequitable Two-Tiered System of Legal Services</em>, 24 <span class="sc">Yale J.L. &amp; Tech.</span> 150 (2022), <a href="https://yjolt.org/sites/default/files/simshaw_-_access_to_a.i._justice.pdf" target="_blank" rel="noopener">https://yjolt.org/sites/default/files/simshaw_-_access_to_a.i._justice.pdf</a>.</div>
+
+        <h3>Module 4: Developmental Dimension — The Lawyer as Scientist and Construction Worker</h3>
+        <div class="cite">Donald J. Leu, Jr. et al., <em>Toward a Theory of New Literacies Emerging from the Internet and Other Information and Communication Technologies</em>, <em>in</em> <span class="sc">Theoretical Models and Processes of Reading</span> 1570 (Robert B. Ruddell &amp; Norman J. Unrau eds., 5th ed. 2004).</div>
+        <div class="cite">J.C.R. Licklider, <em>Man-Computer Symbiosis</em>, HFE-1 <span class="sc">IRE Trans. on Hum. Factors Elec.</span> 4 (1960), <a href="https://doi.org/10.1109/THFE2.1960.4503259" target="_blank" rel="noopener">https://doi.org/10.1109/THFE2.1960.4503259</a>.</div>
+        <div class="cite">Michael Townsen Hicks et al., <em>ChatGPT Is Bullshit</em>, 26 <span class="sc">Ethics &amp; Info. Tech.</span> art. 38 (2024), <a href="https://doi.org/10.1007/s10676-024-09775-5" target="_blank" rel="noopener">https://doi.org/10.1007/s10676-024-09775-5</a>.</div>
+      </div>
+    </details>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">AI Literacy for Lawyers · Instructor: Erin Webreck · All course activity takes place on Canvas.</div>
+</footer>
+
+<script>
+  (function () {
+    var sections = Array.prototype.slice.call(document.querySelectorAll('details.section'));
+    var btn = document.getElementById('toggleAll');
+    function sync() {
+      var allOpen = sections.every(function (d) { return d.open; });
+      btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    }
+    btn.addEventListener('click', function () {
+      var open = !sections.every(function (d) { return d.open; });
+      sections.forEach(function (d) { d.open = open; });
+      sync();
+    });
+    sections.forEach(function (d) { d.addEventListener('toggle', sync); });
+
+    // Open a section when navigated to by anchor
+    function openFromHash(hash) {
+      if (!hash) return;
+      var el = document.getElementById(hash.replace('#', ''));
+      if (el && el.tagName === 'DETAILS') { el.open = true; }
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { openFromHash(a.getAttribute('href')); });
+    });
+    window.addEventListener('hashchange', function () { openFromHash(location.hash); });
+    if (location.hash) {
+      openFromHash(location.hash);
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) { requestAnimationFrame(function () { target.scrollIntoView(); }); }
+    }
+    sync();
+  })();
+</script>
+</body>
+</html>
